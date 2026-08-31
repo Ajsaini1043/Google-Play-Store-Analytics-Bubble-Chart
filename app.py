@@ -6,8 +6,36 @@ import plotly.graph_objects as go
 from datetime import datetime
 import pytz
 
-# Page Setup
+# Page Setup & Dark Theme CSS Injection
 st.set_page_config(page_title="Google Play App Analytics Dashboard", layout="wide")
+
+# Custom Dark CSS Styling
+st.markdown("""
+    <style>
+    /* Dark Background for Main Body & Sidebar */
+    .stApp {
+        background-color: #0E1117;
+        color: #E0E0E0;
+    }
+    section[data-testid="stSidebar"] {
+        background-color: #161B22;
+    }
+    /* Tab Styling */
+    button[data-baseweb="tab"] {
+        color: #8B949E !important;
+        font-weight: 600;
+    }
+    button[aria-selected="true"] {
+        color: #58A6FF !important;
+        border-bottom-color: #58A6FF !important;
+    }
+    /* Header Styling */
+    h1, h2, h3 {
+        color: #F0F6FC !important;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
 st.title("📱 Google Play App Analytics Dashboard")
 
 # IST Time Check Utility
@@ -93,7 +121,8 @@ with tab1:
         fig1 = px.scatter(
             f1, x='Size', y='Rating', size='Installs', color='Category_Display',
             hover_name='App', title="App Size vs Rating (Game Highlighted in Pink)",
-            color_discrete_map=color_map, size_max=60
+            color_discrete_map=color_map, size_max=60,
+            template="plotly_dark"
         )
         st.plotly_chart(fig1, use_container_width=True)
     else:
@@ -120,7 +149,8 @@ with tab2:
         fig2 = px.choropleth(
             f2, locations="Country", color="Installs",
             hover_name="Category", color_continuous_scale="Viridis",
-            title="Global Installs (Top 5 Categories, Excluded A/C/G/S)"
+            title="Global Installs (Top 5 Categories, Excluded A/C/G/S)",
+            template="plotly_dark"
         )
         st.plotly_chart(fig2, use_container_width=True)
     else:
@@ -149,7 +179,7 @@ with tab3:
                 ts_data.append({'Date': d, 'Category': cat, 'Installs': np.random.randint(50000, 200000)})
         df_ts = pd.DataFrame(ts_data)
 
-        fig3 = px.line(df_ts, x='Date', y='Installs', color='Category', title="Monthly Total Installs Trend")
+        fig3 = px.line(df_ts, x='Date', y='Installs', color='Category', title="Monthly Total Installs Trend", template="plotly_dark")
         st.plotly_chart(fig3, use_container_width=True)
     else:
         show_time_restriction_msg("Time Series Line Chart", "6 PM IST", "9 PM IST")
@@ -178,7 +208,7 @@ with tab4:
                 area_data.append({'Date': d, 'Category': cat, 'Installs': np.random.randint(20000, 100000)})
         df_area = pd.DataFrame(area_data)
 
-        fig4 = px.area(df_area, x='Date', y='Installs', color='Category', title="Cumulative Installs over Time")
+        fig4 = px.area(df_area, x='Date', y='Installs', color='Category', title="Cumulative Installs over Time", template="plotly_dark")
         st.plotly_chart(fig4, use_container_width=True)
     else:
         show_time_restriction_msg("Stacked Area Chart", "4 PM IST", "6 PM IST")
@@ -205,7 +235,8 @@ with tab5:
         fig5.update_layout(
             yaxis=dict(title="Average Rating"),
             yaxis2=dict(title="Total Reviews", overlaying='y', side='right'),
-            barmode='group', title="Avg Rating & Total Reviews (Top 10 Categories)"
+            barmode='group', title="Avg Rating & Total Reviews (Top 10 Categories)",
+            template="plotly_dark"
         )
         st.plotly_chart(fig5, use_container_width=True)
     else:
@@ -236,7 +267,8 @@ with tab6:
         fig6.update_layout(
             title="Avg Installs vs Revenue (Free vs Paid in Top 3 Categories)",
             yaxis=dict(title="Avg Installs"),
-            yaxis2=dict(title="Total Revenue ($)", overlaying="y", side="right")
+            yaxis2=dict(title="Total Revenue ($)", overlaying="y", side="right"),
+            template="plotly_dark"
         )
         st.plotly_chart(fig6, use_container_width=True)
     else:
